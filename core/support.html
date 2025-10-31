@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support - Tayyor</title>
+  <link rel="stylesheet" href="main_page_style.css">
+  <link rel="stylesheet" href="support.css">
+</head>
+<body>
+    
+    {% include 'includes/header.html' %}
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <h1>Need Help?</h1>
+    <p>Find answers to common questions or get in touch with our support team.</p>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <button class="faq-question">How do I post a project?</button>
+      <div class="faq-answer">
+        <p>To post a project, click on “Post Project” in your dashboard and fill out the form with your requirements and budget.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">How can I pay securely?</button>
+      <div class="faq-answer">
+        <p>We offer secure payment through our platform. Funds are held in escrow until the work is approved.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">Can I change my freelancer?</button>
+      <div class="faq-answer">
+        <p>Yes, you can request a change before the project is completed. Contact our support team for assistance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="contact-section">
+    <h2>Contact Support</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Describe your issue" rows="5" required></textarea>
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+  </section>
+
+  <script>
+    // Simple FAQ toggle
+    const faqButtons = document.querySelectorAll('.faq-question');
+    faqButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        answer.style.maxHeight = answer.style.maxHeight ? null : answer.scrollHeight + "px";
+        btn.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>

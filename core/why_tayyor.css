@@ -1,0 +1,106 @@
+/* why_tayyor.css */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #f0f4ff;
+    color: #222;
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: #fff;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  .logo img {
+    height: 50px;
+  }
+  
+  .nav-links a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #3F588F;
+    font-weight: bold;
+  }
+  
+  .signup {
+    background: #3F588F;
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 6px;
+  }
+  
+  .hero-section {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #3F588F, #6b8cfa);
+    color: #fff;
+  }
+  
+  .hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+  }
+  
+  .hero-section p {
+    font-size: 1.2rem;
+  }
+  
+  .feature-block {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 10%;
+    flex-wrap: wrap;
+    background: #eef3ff;
+    gap: 40px;
+    animation: fadeIn 0.8s ease-in-out;
+  }
+  
+  .feature-block.left .icon {
+    order: 0;
+  }
+  
+  .feature-block.right .icon {
+    order: 1;
+  }
+  
+  .feature-block .icon {
+    flex: 1 1 120px;
+  }
+  
+  .feature-block .text {
+    flex: 2 1 300px;
+  }
+  
+  .feature-block h2 {
+    font-size: 2rem;
+    color: #3F588F;
+    margin-bottom: 15px;
+  }
+  
+  .feature-block p {
+    font-size: 1rem;
+    color: #444;
+  }
+  
+  /* FadeIn Animation */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsive */
+  @media (max-width: 768px) {
+    .feature-block {
+      flex-direction: column;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .feature-block .icon {
+      margin-bottom: 20px;
+    }
+  }

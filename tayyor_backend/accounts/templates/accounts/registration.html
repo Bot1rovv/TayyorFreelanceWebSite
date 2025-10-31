@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tayyor — Registration</title>
+  <link rel="stylesheet" href="{% static 'css/registration.css' %}">
+</head>
+<body>
+  
+  {% include 'includes/header.html' %}
+
+  <!-- Registration Form -->
+  <main class="reg-container">
+    <h1 class="reg-title">Create Your Tayyor Account</h1>
+    <p class="reg-subtitle">Join our platform and start your freelance journey</p>
+
+    <form method="post" class="reg-form">
+      {% csrf_token %}
+      <input type="text" name="fullname" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+      <input type="tel" name="phone" placeholder="Phone Number" required>
+
+      <select name="role" required>
+        <option value="" disabled selected>Select your role</option>
+        <option value="client">Client</option>
+        <option value="freelancer">Freelancer</option>
+      </select>
+
+      <label class="reg-terms">
+        <input type="checkbox" name="terms" required>
+        I agree to the <a href="#">Terms & Conditions</a>
+      </label>
+      {% if error %}
+      <p class="error" style="color:red;">{{ error }}</p>
+    {% endif %}
+      <button type="submit" class="reg-btn">Register</button>
+    </form>
+
+    <div class="reg-divider">
+      <span>or continue with</span>
+    </div>
+
+    <div class="reg-socials">
+      <button class="reg-google">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20px" height="20px">
+            ...
+        </svg> Google
+      </button>
+      <button class="reg-telegram">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="20px" height="20px">
+            ...
+        </svg> Telegram
+      </button>
+    </div>
+
+    <p class="reg-login-link">
+      Already have an account? <a href="login.html">Login</a>
+    </p>
+  </main>
+</body>
+</html>

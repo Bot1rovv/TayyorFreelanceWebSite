@@ -1,0 +1,167 @@
+/* ======= Background & Layout ======= */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(135deg, #3F588F, #D9D9D9);
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* ======= Auth Container ======= */
+  .auth-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+  }
+  
+  /* ======= Auth Box ======= */
+/* ======= Animation ======= */
+@keyframes auth-fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .auth-box {
+    /* уже есть существующие стили */
+    background: #FFFFFF;
+    padding: 40px 50px;
+    border-radius: 16px;
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  
+    /* добавляем анимацию */
+    animation: auth-fadeIn 0.6s ease-in-out;
+  }
+  
+  .auth-box h2 {
+    color: #3F588F;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  
+  .subtitle {
+    color: #6c757d;
+    font-size: 15px;
+    margin-bottom: 30px;
+  }
+  
+  /* ======= Form Styles ======= */
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .auth-form input {
+    padding: 12px 15px;
+    border: 1.5px solid #D9D9D9;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.3s;
+  }
+  
+  .auth-form input:focus {
+    border-color: #3F588F;
+  }
+  
+  /* ======= Primary Button ======= */
+  .btn-primary {
+    background: #3F588F;
+    color: #FFFFFF;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+  
+  .btn-primary:hover {
+    background: #324976;
+  }
+  
+  /* ======= Divider ======= */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 25px 0;
+    color: #999;
+    font-size: 14px;
+    position: relative;
+  }
+  
+  .divider::before,
+  .divider::after {
+    content: "";
+    height: 1px;
+    background: #D9D9D9;
+    flex: 1;
+    margin: 0 10px;
+  }
+  
+  /* ======= Social Login Buttons ======= */
+  .social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1.5px solid #D9D9D9;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    background: #FFFFFF;
+    transition: all 0.3s ease;
+  }
+  
+  .social-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .social-btn:hover {
+    background: #f3f3f3;
+    border-color: #bbb;
+  }
+  
+  /* ======= Switch Text ======= */
+  .switch-text {
+    margin-top: 20px;
+    font-size: 14px;
+  }
+  
+  .switch-link {
+    color: #3F588F;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  
+  .switch-link:hover {
+    text-decoration: underline;
+  }
+  
+  /* ======= Navbar cleanup ======= */
+  a {
+    text-decoration: none;
+    color: inherit;
+  }

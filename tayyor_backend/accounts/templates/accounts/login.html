@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tayyor - Login</title>
+  <link rel="stylesheet" href="{% static 'css/main_page_style.css' %}">
+  <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body>
+  {% include 'includes/header.html' %}
+
+  <!-- Login Section -->
+  <section class="auth-container">
+    <div class="auth-box">
+      <h2>Welcome Back</h2>
+      <p class="subtitle">Login to your account</p>
+
+      <!-- Django Login Form -->
+      <form method="post" class="auth-form">
+        {% csrf_token %}
+        {% if error %}
+          <p style="color:red;">{{ error }}</p>
+        {% endif %}
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+
+      <div class="divider">
+        <span>or</span>
+      </div>
+
+      <div class="social-login">
+        <!-- Google -->
+        <button class="social-btn google">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20px" height="20px">
+            <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.6 31.6 29.3 35 24 35c-6.1 0-11-4.9-11-11s4.9-11 11-11c2.8 0 5.3 1.1 7.2 2.8l5.7-5.7C33.6 7.2 29.1 5 24 5 13.5 5 5 13.5 5 24s8.5 19 19 19c10.5 0 19-8.5 19-19 0-1.2-.1-2.3-.4-3.5z"/>
+            <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.4 16.2 18.8 13 24 13c2.8 0 5.3 1.1 7.2 2.8l5.7-5.7C33.6 7.2 29.1 5 24 5c-7.9 0-14.6 4.5-17.7 9.7z"/>
+            <path fill="#4CAF50" d="M24 43c5.2 0 9.6-1.7 12.8-4.5l-5.9-4.8C29.1 35 26.6 36 24 36c-5.3 0-9.6-3.4-11.2-8.1l-6.6 5.1C9.4 38.5 16.1 43 24 43z"/>
+            <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3C34.7 30.1 29.9 33 24 33c-5.3 0-9.6-3.4-11.2-8.1l-6.6 5.1C9.4 38.5 16.1 43 24 43c10.5 0 19-8.5 19-19 0-1.2-.1-2.3-.4-3.5z"/>
+          </svg>
+          Continue with Google
+        </button>
+
+        <!-- Telegram -->
+        <button class="social-btn telegram">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="20px" height="20px">
+            <path fill="#37AEE2" d="M120 0c66.3 0 120 53.7 120 120S186.3 240 120 240 0 186.3 0 120 53.7 0 120 0z"/>
+            <path fill="#C8DAEA" d="M50 118l122-47c6-2 11 1 9 9l-21 99c-2 9-7 10-15 6l-41-30-20 19c-2 2-4 3-8 3l3-43 78-70c3-3 0-4-5-2l-96 60z"/>
+            <path fill="#A9C9DD" d="M88 169l4-44 78-70c3-3 0-4-5-2l-96 60 19 56z"/>
+          </svg>
+          Continue with Telegram
+        </button>
+      </div>
+
+      <p class="switch-text">
+        Don’t have an account? <a href="registration.html" class="switch-link">Sign Up</a>
+      </p>
+    </div>
+  </section>
+</body>
+</html>
